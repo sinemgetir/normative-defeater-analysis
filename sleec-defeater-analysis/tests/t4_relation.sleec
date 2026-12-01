@@ -1,0 +1,15 @@
+def_start
+  event Req
+  event Act
+  event Alt
+  measure a: boolean
+  measure b: boolean
+def_end
+rule_start
+  R1 when Req then Act within 5 seconds
+    unless {a}
+    unless {b} then Alt within 5 seconds
+rule_end
+relation_start
+  measure mutualExclusive {a} {b}
+relation_end

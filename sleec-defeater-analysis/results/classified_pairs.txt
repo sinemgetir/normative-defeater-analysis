@@ -1,0 +1,37 @@
+pairs: 32
+ambiguous treated as O: later condition estimated in 21/32 pairs (9 rules); some condition estimated in 31/32 pairs
+ambiguous treated as E: later condition estimated in 28/32 pairs (11 rules); some condition estimated in 32/32 pairs
+
+pair-by-pair (later condition labels):
+aspen-corrected.sleec R12      | earlier: wildlifeDisturbed=E | later: wildlifeInteractswithDrone=E
+Autocar-corrected.sleec R8       | earlier: riskLevel=E | later: multipleLanes=O
+Autocar-corrected.sleec R9       | earlier: userRequestedLaneChange=O,environmentClear=E,riskLevel=E | later: withinLane=E,laneExists=O
+Autocar-corrected.sleec R12      | earlier: ambulanceNextToCar=E,multipleLanes=O | later: riskLevel=E
+CSI-corrected.sleec R1       | earlier: humanInRoute=E | later: bumpHuman=A
+CSI-corrected.sleec R1       | earlier: humanTooClose=E | later: bumpHuman=A
+CSI-corrected.sleec R6       | earlier: humanInRoute=E | later: routeAvailable=O
+Daisy-corrected.sleec Rule1    | earlier: userNameUnknown=O | later: userDirectsOtherwise=E
+Daisy-corrected.sleec Rule4    | earlier: languagePreferenceAvailable=O | later: userDirectsOtherwise=E
+DRESSASSIST-corrected.sleec Rule1    | earlier: userUnderDressed=E | later: userDistressed=E
+DRESSASSIST-corrected.sleec Rule4    | earlier: userAdvices=E | later: clothingItemNotFound=A
+DRESSASSIST-corrected.sleec Rule4    | earlier: medicalEmergency=E | later: clothingItemNotFound=A
+DRESSASSIST-corrected.sleec Rule4    | earlier: clothingItemNotFound=A | later: userRequiresAdaptiveClothing=A
+DRESSASSIST-corrected.sleec Rule7    | earlier: userCompetenceIndicator=E | later: medicalEmergency=E
+DRESSASSIST-corrected.sleec Rule7    | earlier: userCompetenceIndicator=E | later: withholdingActivityPhysicalHarm=E
+DRESSASSIST-corrected.sleec Rule7    | earlier: userCompetenceIndicator=E | later: consentGranted=A
+DRESSASSIST-corrected.sleec Rule7    | earlier: userCompetenceIndicator=E | later: consentIndicatorRequired=O
+DRESSASSIST-corrected.sleec Rule7    | earlier: userCompetenceIndicator=E | later: consentIndicatorisWithdrawn=E,consentIndicatorisRevoked=E
+DRESSASSIST-corrected.sleec Rule7    | earlier: medicalEmergency=E | later: consentIndicatorisWithdrawn=E,consentIndicatorisRevoked=E
+DRESSASSIST-corrected.sleec Rule7    | earlier: withholdingActivityPhysicalHarm=E | later: consentIndicatorisWithdrawn=E,consentIndicatorisRevoked=E
+DRESSASSIST-corrected.sleec Rule7    | earlier: consentGranted=A | later: consentIndicatorisWithdrawn=E,consentIndicatorisRevoked=E
+DRESSASSIST-corrected.sleec Rule7    | earlier: consentIndicatorRequired=O | later: consentIndicatorisWithdrawn=E,consentIndicatorisRevoked=E
+DRESSASSIST-corrected.sleec Rule7_1  | earlier: userCompetenceIndicator=E | later: medicalEmergency=E
+DRESSASSIST-corrected.sleec Rule7_1  | earlier: userCompetenceIndicator=E | later: withholdingActivityPhysicalHarm=E
+DRESSASSIST-corrected.sleec Rule7_1  | earlier: userCompetenceIndicator=E | later: consentGranted=A
+DRESSASSIST-corrected.sleec Rule7_1  | earlier: userCompetenceIndicator=E | later: consentIndicatorRequired=O
+DRESSASSIST-corrected.sleec Rule7_1  | earlier: userCompetenceIndicator=E | later: consentIndicatorisWithdrawn=E,consentIndicatorisRevoked=E
+DRESSASSIST-corrected.sleec Rule7_1  | earlier: medicalEmergency=E | later: consentIndicatorisWithdrawn=E,consentIndicatorisRevoked=E
+DRESSASSIST-corrected.sleec Rule7_1  | earlier: withholdingActivityPhysicalHarm=E | later: consentIndicatorisWithdrawn=E,consentIndicatorisRevoked=E
+DRESSASSIST-corrected.sleec Rule7_1  | earlier: consentGranted=A | later: consentIndicatorisWithdrawn=E,consentIndicatorisRevoked=E
+DRESSASSIST-corrected.sleec Rule7_1  | earlier: consentIndicatorRequired=O | later: consentIndicatorisWithdrawn=E,consentIndicatorisRevoked=E
+DRESSASSIST-corrected.sleec Rule15   | earlier: medicationRisk=E | later: medicationAdverseEffects=E

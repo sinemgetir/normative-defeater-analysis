@@ -1,0 +1,49 @@
+def_start
+  event DressingStarted
+  event DressingComplete
+  event CurtainOpenRqt
+  event CurtainsOpened
+  event RefuseRequest
+  event UserFallen
+  event SupportCalled
+  event DressingAbandoned
+  event RetryAgreed
+  event UserRequestInfo
+  event ProvideInfo
+  event InformUserandReferToHumanCarer
+  event DressinginClotingX
+  event InformUser
+  measure userUnderDressed: boolean
+  measure roomTemperature: numeric
+  measure userDistressed: scale(low, medium, high)
+  measure assentToSupportCalls: boolean
+  measure emergency: boolean
+  measure informationAvailable: boolean
+  measure informationDisclosureNotPermitted: boolean
+  measure dressPreferenceTypeA: boolean
+  measure genderTypeB: boolean
+  measure userAdvices: boolean
+  measure medicalEmergency: boolean
+  measure clothingItemNotFound: boolean
+def_end
+rule_start
+  Rule1 when DressingStarted and {userUnderDressed} then DressingComplete within 2 minutes
+    unless ({roomTemperature} < 19) then DressingComplete within 90 seconds
+    unless ({roomTemperature} < 17) then DressingComplete within 60 seconds
+  Rule2 when CurtainOpenRqt then CurtainsOpened within 60 seconds
+    unless {userUnderDressed} then RefuseRequest within 30 seconds
+    unless ({userDistressed} > medium) then CurtainsOpened within 60 seconds
+  Rule3 when UserFallen then SupportCalled within 1 minutes
+    unless (not {assentToSupportCalls})
+    unless {emergency}
+  Rule4 when DressingAbandoned then RetryAgreed within 2 minutes
+    otherwise { SupportCalled
+    unless (not {assentToSupportCalls}) }
+  Rule5 when UserRequestInfo then ProvideInfo
+    unless (not {informationAvailable}) then InformUserandReferToHumanCarer
+    unless {informationDisclosureNotPermitted} then InformUserandReferToHumanCarer
+  Rule6 when DressingStarted and ({dressPreferenceTypeA} and {genderTypeB}) then DressinginClotingX
+    unless {userAdvices}
+    unless {medicalEmergency}
+    unless {clothingItemNotFound} then InformUser
+rule_end

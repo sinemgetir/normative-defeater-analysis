@@ -1,0 +1,128 @@
+file	rules	defeaters	rules>=2def	pairs	overlap_same	order_pairs	order_rules	crossing_pairs	crossing_rules
+== ALMI/ALMI-Corrected.sleec
+ALMI-Corrected.sleec	36	8	0	0	0	0	0	0	0
+== ASPEN/aspen-corrected.sleec
+  R12:
+     earlier: unless {wildlifeDisturbed} then BackUp
+     later  : unless {wildlifeInteractswithDrone} then ExitArea within 1 minutes
+     shape  : crossing
+aspen-corrected.sleec	25	4	1	1	0	1	1	1	1
+== Autocar/Autocar-corrected.sleec
+  R8:
+     earlier: unless ({riskLevel} > low) then ChangeLanes
+     later  : unless (not {multipleLanes}) then TurnOnHazardsAndTemporarilyStop
+     shape  : crossing
+  R9:
+     earlier: unless ({userRequestedLaneChange} and ({environmentClear} and ({riskLevel} = low))) then ChangeLanes
+     later  : unless ((not {withinLane}) or (not {laneExists})) then DisplayAlert
+     shape  : crossing
+  R12:
+     earlier: unless ({ambulanceNextToCar} or (not {multipleLanes})) then MakeSpace
+     later  : unless ({riskLevel} > low)
+     shape  : crossing
+Autocar-corrected.sleec	46	19	6	8	2	3	3	3	3
+== BSN/BSN-corrected.sleec
+BSN-corrected.sleec	32	8	1	3	3	0	0	0	0
+== CSI/CSI-corrected.sleec
+  R1:
+     earlier: unless {humanInRoute} then AdjustRoute
+     later  : unless {bumpHuman} then InquireSafety
+     shape  : crossing
+     earlier: unless {humanTooClose} then AdjustRoute
+     later  : unless {bumpHuman} then InquireSafety
+     shape  : crossing
+  R6:
+     earlier: unless {humanInRoute} then AdjustRoute
+     later  : unless (not {routeAvailable}) then AskPermission
+     shape  : crossing
+CSI-corrected.sleec	26	8	2	4	1	3	2	3	2
+== DAISY/Daisy-corrected.sleec
+  Rule1:
+     earlier: unless {userNameUnknown} then AddressSirOrMadam
+     later  : unless {userDirectsOtherwise}
+     shape  : crossing
+  Rule4:
+     earlier: unless (not {languagePreferenceAvailable}) then UseDefaultasEnglish
+     later  : unless {userDirectsOtherwise}
+     shape  : crossing
+Daisy-corrected.sleec	32	18	5	7	5	2	2	2	2
+== gdpr/DPA-corrected.sleec
+DPA-corrected.sleec	25	2	0	0	0	0	0	0	0
+== dressingAssist/DRESSASSIST-corrected.sleec
+  Rule1:
+     earlier: unless {userUnderDressed} then RefuseRequest
+     later  : unless ({userDistressed} > medium) then CurtainsOpened
+     shape  : crossing
+  Rule4:
+     earlier: unless {userAdvices}
+     later  : unless {clothingItemNotFound} then InformUser
+     shape  : crossing
+     earlier: unless {medicalEmergency}
+     later  : unless {clothingItemNotFound} then InformUser
+     shape  : crossing
+     earlier: unless {clothingItemNotFound} then InformUser
+     later  : unless {userRequiresAdaptiveClothing}
+     shape  : crossing
+  Rule7:
+     earlier: unless ({userCompetenceIndicator} = N) then CheckForandObtainProxy
+     later  : unless {medicalEmergency}
+     shape  : crossing
+     earlier: unless ({userCompetenceIndicator} = N) then CheckForandObtainProxy
+     later  : unless ({withholdingActivityPhysicalHarm} >= moderate)
+     shape  : crossing
+     earlier: unless ({userCompetenceIndicator} = N) then CheckForandObtainProxy
+     later  : unless {consentGranted}
+     shape  : crossing
+     earlier: unless ({userCompetenceIndicator} = N) then CheckForandObtainProxy
+     later  : unless (not {consentIndicatorRequired})
+     shape  : crossing
+     earlier: unless ({userCompetenceIndicator} = N) then CheckForandObtainProxy
+     later  : unless ({consentIndicatorisWithdrawn} or {consentIndicatorisRevoked}) then StopActivity
+     shape  : crossing
+     earlier: unless {medicalEmergency}
+     later  : unless ({consentIndicatorisWithdrawn} or {consentIndicatorisRevoked}) then StopActivity
+     shape  : crossing
+     earlier: unless ({withholdingActivityPhysicalHarm} >= moderate)
+     later  : unless ({consentIndicatorisWithdrawn} or {consentIndicatorisRevoked}) then StopActivity
+     shape  : crossing
+     earlier: unless {consentGranted}
+     later  : unless ({consentIndicatorisWithdrawn} or {consentIndicatorisRevoked}) then StopActivity
+     shape  : crossing
+     earlier: unless (not {consentIndicatorRequired})
+     later  : unless ({consentIndicatorisWithdrawn} or {consentIndicatorisRevoked}) then StopActivity
+     shape  : crossing
+  Rule7_1:
+     earlier: unless ({userCompetenceIndicator} = N) then CheckForandObtainProxy
+     later  : unless {medicalEmergency}
+     shape  : crossing
+     earlier: unless ({userCompetenceIndicator} = N) then CheckForandObtainProxy
+     later  : unless ({withholdingActivityPhysicalHarm} >= moderate)
+     shape  : crossing
+     earlier: unless ({userCompetenceIndicator} = N) then CheckForandObtainProxy
+     later  : unless {consentGranted}
+     shape  : crossing
+     earlier: unless ({userCompetenceIndicator} = N) then CheckForandObtainProxy
+     later  : unless (not {consentIndicatorRequired})
+     shape  : crossing
+     earlier: unless ({userCompetenceIndicator} = N) then CheckForandObtainProxy
+     later  : unless ({consentIndicatorisWithdrawn} or {consentIndicatorisRevoked}) then StopActivity
+     shape  : crossing
+     earlier: unless {medicalEmergency}
+     later  : unless ({consentIndicatorisWithdrawn} or {consentIndicatorisRevoked}) then StopActivity
+     shape  : crossing
+     earlier: unless ({withholdingActivityPhysicalHarm} >= moderate)
+     later  : unless ({consentIndicatorisWithdrawn} or {consentIndicatorisRevoked}) then StopActivity
+     shape  : crossing
+     earlier: unless {consentGranted}
+     later  : unless ({consentIndicatorisWithdrawn} or {consentIndicatorisRevoked}) then StopActivity
+     shape  : crossing
+     earlier: unless (not {consentIndicatorRequired})
+     later  : unless ({consentIndicatorisWithdrawn} or {consentIndicatorisRevoked}) then StopActivity
+     shape  : crossing
+  Rule15:
+     earlier: unless {medicationRisk} then InformUser
+     later  : unless {medicationAdverseEffects} then InformCarer within 2 minutes
+     shape  : crossing
+DRESSASSIST-corrected.sleec	31	39	10	55	32	23	5	23	5
+== safescade/safescade-corrected.sleec
+safescade-corrected.sleec	27	3	0	0	0	0	0	0	0

@@ -1,0 +1,11 @@
+def_start
+  event Req
+  event Act
+  event Alt
+  measure distress: scale(low, medium, high)
+def_end
+rule_start
+  R1 when Req then Act within 5 seconds
+    unless ({distress} = low)
+    unless ({distress} = high) then Alt within 5 seconds
+rule_end

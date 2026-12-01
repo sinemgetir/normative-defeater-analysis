@@ -1,0 +1,10 @@
+file	rules	defeaters	rules>=2def	pairs	overlap_same	order_pairs	order_rules	crossing_pairs	crossing_rules
+ALMI.sleec	33	8	0	0	0	0	0	0	0
+aspen.sleec	23	5	1	1	0	1	1	1	1
+Autocar.sleec	27	20	6	8	2	3	3	3	3
+BSN.sleec	29	8	1	3	3	0	0	0	0
+CSI.sleec	20	8	2	4	1	3	2	3	2
+Daisy.sleec	26	17	5	7	5	2	2	2	2
+DPA.sleec	22	4	0	0	0	0	0	0	0
+DRESSASSIST.sleec	31	39	10	55	32	23	5	23	5
+safescade.sleec	28	3	0	0	0	0	0	0	0

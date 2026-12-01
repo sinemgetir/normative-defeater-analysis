@@ -1,0 +1,11 @@
+def_start
+  event Req
+  event Act
+  measure a: boolean
+  measure b: boolean
+def_end
+rule_start
+  R1 when Req then Act within 5 seconds
+    unless {a}
+    unless {b}
+rule_end

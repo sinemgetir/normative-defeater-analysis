@@ -1,0 +1,11 @@
+def_start
+  event UserFallen
+  event CallEmergency
+  measure assentToCall: boolean
+  measure fallSevere: boolean
+def_end
+rule_start
+  Rule1 when UserFallen then CallEmergency within 30 seconds
+    unless (not {assentToCall})
+    unless {fallSevere} then CallEmergency within 30 seconds
+rule_end

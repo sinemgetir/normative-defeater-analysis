@@ -1,0 +1,18 @@
+file	rules	defeaters	rules>=2def	pairs	overlap_same	order_pairs	order_rules	crossing_pairs	crossing_rules
+== rulesets/jss_rad_table7.sleec
+  Rule1:
+     earlier: unless ({roomTemperature} < 19) then DressingComplete within 90 seconds
+     later  : unless ({roomTemperature} < 17) then DressingComplete within 60 seconds
+     shape  : nested: later is a special case
+  Rule2:
+     earlier: unless {userUnderDressed} then RefuseRequest within 30 seconds
+     later  : unless ({userDistressed} > medium) then CurtainsOpened within 60 seconds
+     shape  : crossing
+  Rule6:
+     earlier: unless {userAdvices}
+     later  : unless {clothingItemNotFound} then InformUser
+     shape  : crossing
+     earlier: unless {medicalEmergency}
+     later  : unless {clothingItemNotFound} then InformUser
+     shape  : crossing
+jss_rad_table7.sleec	6	11	5	7	3	4	3	3	2

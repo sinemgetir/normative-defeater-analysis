@@ -1,0 +1,15 @@
+def_start
+  event Req
+  event Act
+  event Alt1
+  event Alt2
+  event Alt3
+  measure a: boolean
+  measure b: boolean
+def_end
+rule_start
+  R1 when Req then Act within 5 seconds
+    unless {a} then Alt1 within 5 seconds
+    unless {b} then Alt2 within 5 seconds
+    unless ({a} and {b}) then Alt3 within 5 seconds
+rule_end
