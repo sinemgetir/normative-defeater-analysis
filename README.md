@@ -93,5 +93,6 @@ rules with a crossing pair.
   fixed by clause order, without a recorded stakeholder decision.
 
 ## License
-Apache-2.0. The SLEEC rule sets remain under the terms of
-LEGOS-SLEEC repository. https://github.com/NickF0211/LEGOS-SLEEC
+MIT (see `LICENSE`). The SLEEC rule sets are not redistributed here; they
+remain subject to the terms of the
+[LEGOS-SLEEC repository](https://github.com/NickF0211/LEGOS-SLEEC).
